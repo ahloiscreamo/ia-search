@@ -1,4 +1,7 @@
-# ia-search
+<h1>
+  <img src="./assets/ia-search.png" alt="" width="48" align="absmiddle">
+  ia-search
+</h1>
 
 An interactive terminal browser and downloader for the **Internet Archive**. Built with `fzf` and the `ia` tool to search, play, and download media without leaving the shell.
 
