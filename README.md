@@ -1,5 +1,6 @@
-<h1>
-  <img src="./assets/ia-search.png" alt="" width="48" align="absmiddle">
+<h1 align="center">
+  <img src="./assets/ia-search.png" alt="" width="128">
+  <br>
   ia-search
 </h1>
 
