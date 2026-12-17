@@ -33,8 +33,8 @@ Save collections and search queries, including filters.
 
 - **Previews** — See an item's collections and file sizes in the side pane.
 - **Subtitle Support** — Automatically finds and loads matching `.srt`, `.ass`, or `.vtt` files in `mpv`.
-- **Integrated Players** — Opens video and audio in `mpv`, images in `nsxiv`/`imv`, PDFs, EPUBs, and CBZ comics in `zathura`, and text files in `vim`.
-- **Gallery Mode** — Open all images in an item at once in your image viewer with `[Open all images]`.
+- **Integrated Players** — Opens video and audio in `mpv`, images in `swayimg`/`imv` or `nsxiv`/`sxiv`, PDFs, EPUBs, and CBZ comics in `zathura`, and text files in `vim`.
+- **Gallery Mode** — Open all images in an item at once in your image viewer with **Open all images**.
 
 ![Media preview 1](https://github.com/user-attachments/assets/185be94d-6a5c-469b-a85f-caa6b22f30aa)
 
@@ -47,7 +47,7 @@ Save collections and search queries, including filters.
 - **Pagination** — Results load in pages to keep the interface fast and responsive.
 - **Caching** — Top collections are cached for seven days. Search results and collection pages stay cached until refreshed.
 - **Downloads** — Pull videos with `yt-dlp` or any specific file using `curl`.
-- **Customizable** — Change your default players and icons at the top of the script.
+- **Customizable** — Set your default viewers, icons, page sizes, and paths in `~/.config/ia-search/config`.
 
 ## Installation
 
@@ -80,7 +80,7 @@ ia-search --help
 
 ### Browsing
 
-Pick a collection from the main menu or select **[Search all collections]** to start a query. The search prompt saves your history so you can quickly re-run previous searches or pick from the examples.
+Pick a collection from the main menu or select **Search all collections** to start a query. The search prompt saves your history so you can quickly re-run previous searches or pick from the examples.
 
 The search query and page number appear above the results and side preview. Open an item and choose **Browse collections** to jump to one of its collections. The picker marks the primary collection.
 
@@ -223,31 +223,42 @@ uploader:someuser
 ### Media Viewers
 
 - `mpv` — Video and audio playback.
-- `nsxiv` / `imv` — Image viewing with `nsxiv` on X11 or `imv` on Wayland.
+- `swayimg` / `imv` / `nsxiv` / `sxiv` — Image viewing (`swayimg` or `imv` on Wayland, `nsxiv` or `sxiv` on X11).
 - `zathura` — PDF, EPUB, and CBZ reading. For CBZ, install the [`zathura-cb` plugin](https://pwmt.org/projects/zathura-cb/).
 - `vim` — Text file viewing.
 - `yt-dlp` — Video downloads.
 
 ## Configuration
 
-You can change the default apps by editing the variables at the top of the script.
+On first run, `ia-search` creates `~/.config/ia-search/config` (under `$XDG_CONFIG_HOME` if set). You can change your apps, icons, paths, page sizes, and search settings there without editing the script:
 
 ```bash
 VIDEO_PLAYER="mpv"
 AUDIO_PLAYER="mpv"
-IMAGE_VIEWER="nsxiv"   # X11 — use "imv" for Wayland
+IMAGE_VIEWER=""   # auto-detects Wayland/X11 when empty
 PDF_VIEWER="zathura"
 EPUB_VIEWER="zathura"
 CBZ_VIEWER="zathura"
 TEXT_VIEWER="vim"
 VIDEO_DOWNLOADER="yt-dlp"
+
+USE_NERD_ICONS="true"
+USE_COLORS="true"
+
+DOWNLOAD_BASE_DIR="$HOME/Downloads/ia-downloads"
+CACHE_BASE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/ia-search"
+CACHE_EXPIRY=$((60*60*24*7))
+
+COLLECTIONS_PAGE_SIZE=28
+SEARCH_PAGE_SIZE=28
+BROWSE_PAGE_SIZE=29
+
+SEARCH_HISTORY_LIMIT=20
+SEARCH_PREVIEW_WINDOW="right:50%"
+BROWSE_PREVIEW_WINDOW="right:50%"
 ```
 
-To use emoji instead of Nerd Font icons, set the following variable.
-
-```bash
-USE_NERD_ICONS="false"
-```
+You can also customize `SEARCH_EXAMPLES` in the same file.
 
 > [!NOTE]
 > The default icons require a [Nerd Font](https://www.nerdfonts.com/) to display correctly. If you see missing characters, either install a Nerd Font or set `USE_NERD_ICONS="false"`.
@@ -255,4 +266,4 @@ USE_NERD_ICONS="false"
 ## Notes
 
 - **Video loading slow?** This is normal — playback speed depends on Internet Archive's server speed, not your connection.
-- Cache files live in `~/.cache/ia-search/`. Use `[Refresh page]` in results or `[Refresh cache]` in the main menu to reload.
+- Cache files live in `~/.cache/ia-search/` (or `CACHE_BASE_DIR` in your config). Use **Refresh page** in results or **Refresh cache** in the main menu to reload.
