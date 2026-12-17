@@ -12,13 +12,13 @@ An interactive terminal browser and downloader for the **Internet Archive**. Bui
 
 Use `fzf` to navigate collections and search results with pagination.
 
-![Interactive menu](https://github.com/user-attachments/assets/580f76b3-0ffe-4dcf-8a40-4178e113c204)
+<img width="1148" height="1008" alt="window-2026-12-17_21-46-44" src="https://github.com/user-attachments/assets/856c562d-9815-4c95-889e-7aa1ef4a61d3" />
 
 ### Favorites
 
 Save collections and search queries, including filters.
 
-![Favorites menu](https://github.com/user-attachments/assets/1742c4df-b70a-49c1-94c0-69bb5b61c220)
+<img width="1148" height="1008" alt="window-2026-12-17_21-49-18" src="https://github.com/user-attachments/assets/6de1869a-196b-450e-8393-d2ce0fc48cdf" />
 
 ### Search Options
 
@@ -27,7 +27,7 @@ Save collections and search queries, including filters.
 - **Help Guide** — The built-in `--help` command lists all searchable fields like `mediatype` and `creator`.
 - **Sub-Searching** — Narrow down large collections or results without reloading the whole list.
 
-![Search options](https://github.com/user-attachments/assets/1f10e27d-81c5-4ff2-9b11-ed024b449695)
+<img width="1148" height="1008" alt="window-2026-12-17_21-49-50" src="https://github.com/user-attachments/assets/62c0d2a8-b251-4f51-9084-141225445e50" />
 
 ### Media & Previews
 
@@ -36,7 +36,7 @@ Save collections and search queries, including filters.
 - **Integrated Players** — Opens video and audio in `mpv`, images in `swayimg`/`imv` or `nsxiv`/`sxiv`, PDFs, EPUBs, and CBZ comics in `zathura`, and text files in `vim`.
 - **Gallery Mode** — Open all images in an item at once in your image viewer with **Open all images**.
 
-![Media preview 1](https://github.com/user-attachments/assets/185be94d-6a5c-469b-a85f-caa6b22f30aa)
+<img width="1148" height="1008" alt="window-2026-12-17_21-51-19" src="https://github.com/user-attachments/assets/2a7aeb54-fb60-4434-b625-1fd52a5e6178" />
 
 ![Media preview 2](https://github.com/user-attachments/assets/ff38a5e0-0daa-4e1f-b74a-8db0a3d137f1)
 
