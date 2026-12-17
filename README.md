@@ -243,10 +243,6 @@ TEXT_VIEWER="vim"
 VIDEO_DOWNLOADER="yt-dlp"
 ```
 
-To read a CBZ comic, select the `.cbz` file and choose **Open**. The script downloads a temporary copy and removes it when the viewer closes.
-
-To use a different CBZ viewer, set `CBZ_VIEWER` to its executable name or path. If it needs command-line flags, point `CBZ_VIEWER` to a wrapper script.
-
 To use emoji instead of Nerd Font icons, set the following variable.
 
 ```bash
